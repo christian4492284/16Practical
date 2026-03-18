@@ -86,7 +86,7 @@ public class tryHeapsort {
 
     // Test with short array of 20 words
     public static void testWithSmallArray() {
-        System.out.println("\n2(c) Testing with short array:");
+        System.out.println("\nTesting with short array:");
         String[] test = {"zebra", "apple", "monkey", "dog", "cat",
                 "elephant", "ball", "xray", "yellow", "queen",
                 "king", "jack", "ace", "tree", "house",
@@ -129,7 +129,7 @@ public class tryHeapsort {
 
     //Display timings clearly
     public static void displayTimings(long buTime, long tdTime, int size) {
-        System.out.println("\n2(e) Timing Results:");
+        System.out.println("\nTiming Results:");
         System.out.println("Words sorted: " + size);
         System.out.printf("Bottom-up: %.2f ms\n", buTime / 1_000_000.0);
         System.out.printf("Top-down:  %.2f ms\n", tdTime / 1_000_000.0);
@@ -140,5 +140,22 @@ public class tryHeapsort {
             System.out.printf("Top-down is %.1f%% faster\n",
                     ((double)buTime / tdTime - 1) * 100);
         }
+    }
+
+    public static void main(String[] args) {
+        //Test with small array first
+        testWithSmallArray();
+
+        // Read words from last week's cleaned file
+        String[] words = readWords("theAnagrams (2).tex");
+        if (words.length == 0) return;
+
+        //Run timings
+        System.out.println("\nRunning timings on " + words.length + " words...");
+        long buTime = timeBottomUp(words);
+        long tdTime = timeTopDown(words);
+
+        //Display results
+        displayTimings(buTime, tdTime, words.length);
     }
 }
