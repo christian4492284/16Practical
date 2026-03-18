@@ -11,6 +11,16 @@ public class tryHeapsort {
             Scanner scanner = new Scanner(new File(filename));
             while (scanner.hasNext()) {
                 String word = scanner.next();
+
+                word = word.toLowerCase();
+
+                word = word.replaceAll("[^a-z]", "");
+
+                if (word.length() > 0) {
+                    words.add(word);
+                }
+
+
                 words.add(word);
             }
             scanner.close();
@@ -147,7 +157,7 @@ public class tryHeapsort {
         testWithSmallArray();
 
         // Read words from last week's cleaned file
-        String[] words = readWords("theAnagrams (2).tex");
+        String[] words = readWords("joyce1922_ulysses-1.text");
         if (words.length == 0) return;
 
         //Run timings
