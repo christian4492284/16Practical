@@ -83,4 +83,31 @@ public class tryHeapsort {
             bubbleDown(arr, 0, i);
         }
     }
+
+    // Test with short array of 20 words
+    public static void testWithSmallArray() {
+        System.out.println("\n2(c) Testing with short array:");
+        String[] test = {"zebra", "apple", "monkey", "dog", "cat",
+                "elephant", "ball", "xray", "yellow", "queen",
+                "king", "jack", "ace", "tree", "house",
+                "car", "bike", "train", "plane", "boat"};
+
+        // Test bottom-up
+        String[] bu = test.clone();
+        buildHeapBottomUp(bu);
+        heapSort(bu);
+
+        // Test top-down
+        String[] td = test.clone();
+        buildHeapTopDown(td);
+        heapSort(td);
+
+        // Verify
+        System.out.print("Bottom-up result: ");
+        for(int i = 0; i < 5; i++) System.out.print(bu[i] + " ");
+        System.out.println("...");
+        System.out.print("Top-down result:  ");
+        for(int i = 0; i < 5; i++) System.out.print(td[i] + " ");
+        System.out.println("...");
+    }
 }
