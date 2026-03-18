@@ -73,4 +73,14 @@ public class tryHeapsort {
             bubbleUp(arr, i);
         }
     }
+    // Shared sorting algorithm
+    public static void heapSort(String[] arr) {
+        int n = arr.length;
+        for (int i = n - 1; i > 0; i--) {
+            String temp = arr[0];
+            arr[0] = arr[i];
+            arr[i] = temp;
+            bubbleDown(arr, 0, i);
+        }
+    }
 }
