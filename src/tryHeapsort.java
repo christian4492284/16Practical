@@ -126,4 +126,19 @@ public class tryHeapsort {
         heapSort(copy);
         return System.nanoTime() - start;
     }
+
+    //Display timings clearly
+    public static void displayTimings(long buTime, long tdTime, int size) {
+        System.out.println("\n2(e) Timing Results:");
+        System.out.println("Words sorted: " + size);
+        System.out.printf("Bottom-up: %.2f ms\n", buTime / 1_000_000.0);
+        System.out.printf("Top-down:  %.2f ms\n", tdTime / 1_000_000.0);
+        if (buTime < tdTime) {
+            System.out.printf("Bottom-up is %.1f%% faster\n",
+                    ((double)tdTime / buTime - 1) * 100);
+        } else {
+            System.out.printf("Top-down is %.1f%% faster\n",
+                    ((double)buTime / tdTime - 1) * 100);
+        }
+    }
 }
