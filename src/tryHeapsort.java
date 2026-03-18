@@ -65,4 +65,12 @@ public class tryHeapsort {
             bubbleDown(arr, i, n);
         }
     }
+
+    //2(b) Build heap top down by running insert repeatedly
+    public static void buildHeapTopDown(String[] arr){
+        int n = arr.length;
+        for (int i = 1; i<n ; i++){
+            bubbleUp(arr, i);
+        }
+    }
 }
