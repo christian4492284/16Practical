@@ -35,4 +35,27 @@ public class tryHeapsort {
             index = parent;
         }
     }
+
+    // Bubble down for bottom-up construction and sorting
+    public static void bubbleDown(String[] heap, int index, int size) {
+        while (true) {
+            int left = 2 * index + 1;
+            int right = 2 * index + 2;
+            int largest = index;
+
+            if (left < size && heap[left].compareTo(heap[largest]) > 0) {
+                largest = left;
+            }
+            if (right < size && heap[right].compareTo(heap[largest]) > 0) {
+                largest = right;
+            }
+            if (largest == index) {
+                break;
+            }
+            String temp = heap[index];
+            heap[index] = heap[largest];
+            heap[largest] = temp;
+            index = largest;
+        }
+    }
 }
