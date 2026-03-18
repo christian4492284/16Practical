@@ -58,4 +58,11 @@ public class tryHeapsort {
             index = largest;
         }
     }
+    // 2(a) Build heap form bottom up
+    public static void buildHeapBottomUp(String[] arr) {
+        int n = arr.length;
+        for (int i = n/2 - 1; i >= 0; i--) {
+            bubbleDown(arr, i, n);
+        }
+    }
 }
