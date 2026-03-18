@@ -21,4 +21,18 @@ public class tryHeapsort {
         return words.toArray(new String[0]);
 
     }
+
+    // Bubble up for top-down construction
+    public static void bubbleUp(String[] heap, int index) {
+        while (index > 0) {
+            int parent = (index - 1) / 2;
+            if (heap[index].compareTo(heap[parent]) <= 0) {
+                break;
+            }
+            String temp = heap[index];
+            heap[index] = heap[parent];
+            heap[parent] = temp;
+            index = parent;
+        }
+    }
 }
