@@ -110,4 +110,20 @@ public class tryHeapsort {
         for(int i = 0; i < 5; i++) System.out.print(td[i] + " ");
         System.out.println("...");
     }
+    //Timing code
+    public static long timeBottomUp(String[] words) {
+        String[] copy = words.clone();
+        long start = System.nanoTime();
+        buildHeapBottomUp(copy);
+        heapSort(copy);
+        return System.nanoTime() - start;
+    }
+
+    public static long timeTopDown(String[] words) {
+        String[] copy = words.clone();
+        long start = System.nanoTime();
+        buildHeapTopDown(copy);
+        heapSort(copy);
+        return System.nanoTime() - start;
+    }
 }
